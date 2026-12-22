@@ -46,13 +46,15 @@ Run the tests with `npm test`. One of them searches for a route to every chimney
 
 ## Put it on Azure
 
-`deploy.ps1` creates a resource group, a free Linux App Service plan and the web app, then uploads the game. Run it again to update.
+`deploy.ps1` creates a resource group, a Linux App Service plan (Basic B1, about $13 a month) and the web app, then uploads the game. Run it again to update.
 
 ```powershell
 ./deploy.ps1 -AppName my-reindeer-game -Subscription "My subscription"
 ```
 
-The first run makes an admin password and writes it to `admin-password.txt`, which git ignores. The free plan sleeps when nobody is playing, so the first visit can take up to a minute. Run only one instance, because players and scores live in one file.
+Add `-Sku F1` for the free plan. It has a small daily limit and sleeps when nobody is playing, so the first visit can take up to a minute. If Azure says there is no quota for a plan, try another region, such as `-Location westus2`.
+
+The first run makes an admin password and writes it to `admin-password.txt`, which git ignores. Run only one instance, because players and scores live in one file.
 
 ## How it's built
 
