@@ -1,0 +1,12 @@
+{
+  "name": "reindeer-crossing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A holiday street-crossing game that hops through ten cities, with logins, saves and high scores.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/"
+  },
+  "engines": { "node": ">=22" }
+}

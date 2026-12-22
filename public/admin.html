@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Players - Reindeer Crossing</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/admin.js"></script>
+</head>
+<body class="page">
+<main class="panel wide">
+    <div class="head"><canvas data-pixel="PLAYERS"></canvas><a class="btn" href="/">Back to the game</a></div>
+    <form id="add" class="adder">
+        <label>Name <input name="name" required maxlength="16" autocomplete="off" autocapitalize="words"></label>
+        <label>Password <input name="password" required minlength="6" maxlength="200" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+        <button>Add player</button>
+    </form>
+    <p class="dim">Everyone who can log in sees these names on the high score screen, so first names or nicknames work best. Passwords need at least 6 characters.</p>
+    <p id="msg" class="msg" role="status"></p>
+    <div class="scroll"><table>
+        <thead><tr><th>Name</th><th>City</th><th>Points</th><th></th></tr></thead>
+        <tbody id="list"></tbody>
+    </table></div>
+</main>
+<dialog id="pw">
+    <form id="pwForm">
+        <b id="pwTitle"></b>
+        <label>New password <input name="password" required maxlength="200" autocomplete="new-password" autocapitalize="none" spellcheck="false"></label>
+        <p class="dim">This logs them out everywhere, so they need the new password next time.</p>
+        <p class="msg" role="alert"></p>
+        <div class="row"><button type="button" value="cancel">Cancel</button><button>Change password</button></div>
+    </form>
+</dialog>
+<dialog id="del">
+    <form id="delForm">
+        <b id="delTitle"></b>
+        <p class="dim">Their saved trip, prizes and scores are deleted for good.</p>
+        <div class="row"><button type="button" value="cancel">Keep player</button><button>Remove player</button></div>
+    </form>
+</dialog>
+</body>
+</html>
